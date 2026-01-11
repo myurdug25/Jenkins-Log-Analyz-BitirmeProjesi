@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Yeni Analiz - Jenkins Log Analyzer AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="header-content">
+        <h1><i class="fas fa-robot"></i> Jenkins Log Analiz AI</h1>
+        <p>TF-IDF ve Machine Learning Tabanlı Akıllı Log Analiz Sistemi</p>
+    </div>
+</div>
+
+<div class="container">
+<div class="page-header">
+    <div class="header-content">
+        <h1><i class="fas fa-robot"></i> Jenkins Log Analiz AI</h1>
+        <p>TF-IDF ve Machine Learning Tabanlı Akıllı Log Analiz Sistemi</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Upload Section -->
+    <div class="card upload-card">
+        <div class="card-header">
+            <h2><i class="fas fa-upload"></i> Log Dosyası Yükle</h2>
+        </div>
+        <div class="card-body">
+            <div class="upload-options">
+                <div class="upload-option">
+                    <label class="upload-label">
+                        <input type="file" id="fileInput" accept=".log,.txt" style="display: none;">
+                        <div class="upload-box">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Dosya Seç</span>
+                            <small>.log veya .txt dosyası</small>
+                        </div>
+                    </label>
+                </div>
+                <div class="upload-divider">
+                    <span>VEYA</span>
+                </div>
+                <div class="upload-option">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useTextInput">
+                        <span>Metin olarak yapıştır</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="text-input-container" id="textInputContainer" style="display: none;">
+                <textarea 
+                    id="logTextarea" 
+                    class="log-textarea" 
+                    placeholder="Jenkins log çıktısını buraya yapıştırın..."
+                    rows="10"
+                ></textarea>
+            </div>
+            
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="info-badge success">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="fileName"></span>
+                    <span id="fileSize"></span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary btn-lg" id="analyzeBtn" disabled>
+                    <i class="fas fa-rocket"></i>
+                    <span>Analiz Et</span>
+                </button>
+                <button class="btn btn-secondary" id="clearBtn">
+                    <i class="fas fa-trash"></i>
+                    <span>Temizle</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progress Section -->
+    <div class="card progress-card" id="progressCard" style="display: none;">
+        <div class="card-body">
+            <div class="progress-info">
+                <p class="progress-text" id="progressText">Özellik çıkarımı yapılıyor...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Section -->
+    <div class="results-container" id="resultsContainer" style="display: none;">
+        <!-- Status Card -->
+        <div class="status-card" id="statusCard">
+            <div class="status-icon" id="statusIcon"></div>
+            <div class="status-content">
+                <h2 id="statusTitle"></h2>
+                <p class="status-subtitle">Durum: <strong id="statusValue"></strong></p>
+                <p class="status-confidence">AI Güven Skoru: <strong id="confidenceValue"></strong></p>
+            </div>
+        </div>
+        
+        <!-- Quick Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Toplam Hata</span>
+                    <span class="metric-value" id="totalErrors">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Hata Kategorisi</span>
+                    <span class="metric-value" id="errorCategory">-</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Hata Türü Sayısı</span>
+                    <span class="metric-value" id="errorTypeCount">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Ana Exception</span>
+                    <span class="metric-value small" id="topException">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="detailed">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Detaylı Analiz</span>
+                </button>
+                <button class="tab-btn" data-tab="errors">
+                    <i class="fas fa-search"></i>
+                    <span>Hata Detayları</span>
+                </button>
+                <button class="tab-btn" data-tab="recommendations">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Çözüm Önerileri</span>
+                </button>
+                <button class="tab-btn" data-tab="raw">
+                    <i class="fas fa-file-code"></i>
+                    <span>Ham Log</span>
+                </button>
+            </div>
+            
+            <div class="tabs-content">
+                <!-- Detailed Analysis Tab -->
+                <div class="tab-pane active" id="tab-detailed">
+                    <div class="tab-grid">
+                        <div class="tab-col-large">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-chart-bar"></i> Hata Kategorileri</h3>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="errorCategoriesChart"></canvas>
+                                    <div class="table-container">
+                                        <table class="data-table" id="errorCategoriesTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Kategori</th>
+                                                    <th>Sayı</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-col-small">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-info-circle"></i> Özet Bilgiler</h3>
+                                </div>
+                                <div class="card-body">
+                                    <table class="summary-table" id="summaryTable"></table>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-cog"></i> Tespit Edilen Özellikler</h3>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="feature-list" id="featureList"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Errors Tab -->
+                <div class="tab-pane" id="tab-errors">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-search"></i> Detaylı Hata Analizi</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="errorsList"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations Tab -->
+                <div class="tab-pane" id="tab-recommendations">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb"></i> Çözüm Önerileri ve Root Cause Analizi</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="recommendationsList"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Raw Log Tab -->
+                <div class="tab-pane" id="tab-raw">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-file-code"></i> Ham Log İçeriği</h3>
+                        </div>
+                        <div class="card-body">
+                            <pre class="log-preview" id="rawLogContent"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}
+

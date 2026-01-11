@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'jenkins-analyzer'
+    environment: 'production'
+
+scrape_configs:
+  - job_name: 'jenkins-log-analyzer'
+    static_configs:
+      - targets: ['jenkins-log-analyzer:5000']
+        labels:
+          service: 'jenkins-log-analyzer'
+          app: 'log-analyzer'
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+    scrape_timeout: 10s
+
+  # Kubernetes service discovery (opsiyonel)
+  # - job_name: 'kubernetes-pods'
+  #   kubernetes_sd_configs:
+  #     - role: pod
+  #   relabel_configs:
+  #     - source_labels: [__meta_kubernetes_pod_label_app]
+  #       regex: jenkins-log-analyzer
+  #       action: keep
+

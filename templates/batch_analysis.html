@@ -1,0 +1,109 @@
+<div class="page-header">
+    <div class="header-content">
+        <h1><i class="fas fa-bolt"></i> Batch Analiz</h1>
+        <p>Çoklu build loglarını toplu olarak analiz edin</p>
+    </div>
+</div>
+
+<div class="container">
+    <div id="batchNotConnected" class="card" style="display: none;">
+        <div class="card-body text-center">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--warning); margin-bottom: 1rem;"></i>
+            <h3>Jenkins Bağlantısı Gerekli</h3>
+            <p>Lütfen önce Jenkins sunucusuna bağlanın.</p>
+            <button class="btn btn-primary mt-3" onclick="loadPage('jenkins-connect')">
+                <i class="fas fa-link"></i>
+                <span>Jenkins Bağlantı Sayfasına Git</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="batchContent" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-tasks"></i> Batch Analiz Ayarları</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Job Seçin</label>
+                        <select id="batchJobSelect" class="form-input">
+                            <option value="">Job seçin...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Analiz Edilecek Build Sayısı</label>
+                        <input type="number" id="buildCount" class="form-input" min="1" max="50" value="10">
+                        <small style="color: var(--text-secondary);">Son N build'i analiz edecek</small>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-lg" id="startBatchBtn">
+                        <i class="fas fa-rocket"></i>
+                        <span>Batch Analiz Başlat</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="batchResults" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-bar"></i> Batch Analiz Sonuçları</h2>
+                </div>
+                <div class="card-body">
+                    <div class="metrics-grid" id="batchMetrics"></div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h3><i class="fas fa-table"></i> Detaylı Sonuçlar</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="data-table" id="batchResultsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Build #</th>
+                                            <th>Tarih</th>
+                                            <th>Durum</th>
+                                            <th>Kategori</th>
+                                            <th>Güven</th>
+                                            <th>Hata Sayısı</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-pie"></i> Grafikler</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-grid">
+                                <div class="chart-item">
+                                    <canvas id="batchStatusChart"></canvas>
+                                </div>
+                                <div class="chart-item">
+                                    <canvas id="batchCategoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons mt-4">
+                        <button class="btn btn-primary" id="exportBatchBtn">
+                            <i class="fas fa-download"></i>
+                            <span>CSV İndir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

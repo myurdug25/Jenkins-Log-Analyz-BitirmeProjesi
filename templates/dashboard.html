@@ -1,0 +1,99 @@
+<div class="page-header">
+    <div class="header-content">
+        <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+        <p>Analiz istatistikleri ve görselleştirmeler</p>
+    </div>
+</div>
+
+<div class="container">
+    <div id="dashboardEmpty" class="card" style="display: none;">
+        <div class="card-body text-center">
+            <i class="fas fa-chart-bar" style="font-size: 4rem; color: var(--text-tertiary); margin-bottom: 1.5rem;"></i>
+            <h3>Dashboard Görüntülemek İçin Analiz Yapın</h3>
+            <p>İstatistikleri görmek için önce log analizi yapmalısınız.</p>
+            <button class="btn btn-primary mt-3" onclick="loadPage('home')">
+                <i class="fas fa-search"></i>
+                <span>Yeni Analiz Yap</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="dashboardContent" style="display: none;">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Toplam Analiz</span>
+                    <span class="metric-value" id="dashboardTotal">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon" style="background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Başarılı</span>
+                    <span class="metric-value" id="dashboardSuccess">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon" style="background: linear-gradient(135deg, var(--failure) 0%, var(--failure-dark) 100%);">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Başarısız</span>
+                    <span class="metric-value" id="dashboardFailure">0</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-label">Ortalama Güven</span>
+                    <span class="metric-value" id="dashboardConfidence">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-pie"></i> Status Dağılımı</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="statusDistributionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-tags"></i> Kategori Dağılımı</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryDistributionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-download"></i> Export</h2>
+            </div>
+            <div class="card-body">
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="exportCSVBtn">
+                        <i class="fas fa-file-csv"></i>
+                        <span>CSV İndir</span>
+                    </button>
+                    <button class="btn btn-secondary" id="exportJSONBtn">
+                        <i class="fas fa-file-code"></i>
+                        <span>JSON İndir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,109 @@
+<div class="page-header">
+    <div class="header-content">
+        <h1><i class="fas fa-chart-area"></i> Trend Analizi</h1>
+        <p>Zaman içindeki trendleri ve değişimleri analiz edin</p>
+    </div>
+</div>
+
+<div class="container">
+    <div id="trendEmpty" class="card" style="display: none;">
+        <div class="card-body text-center">
+            <i class="fas fa-chart-line" style="font-size: 4rem; color: var(--text-tertiary); margin-bottom: 1.5rem;"></i>
+            <h3>Trend Analizi İçin Veri Gerekli</h3>
+            <p>Trend analizi görüntülemek için önce analiz yapmalısınız.</p>
+            <button class="btn btn-primary mt-3" onclick="loadPage('home')">
+                <i class="fas fa-search"></i>
+                <span>Yeni Analiz Yap</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="trendContent" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-filter"></i> Filtreleme</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tarih Aralığı</label>
+                        <input type="date" id="trendDateStart" class="form-input">
+                        <input type="date" id="trendDateEnd" class="form-input mt-2">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori Filtresi</label>
+                        <select id="trendCategoryFilter" class="form-input" multiple>
+                        </select>
+                        <small style="color: var(--text-secondary);">Birden fazla kategori seçebilirsiniz</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Zaman Serisi Analizi</h2>
+            </div>
+            <div class="card-body">
+                <div class="chart-grid">
+                    <div class="chart-item">
+                        <h3>Status Trendi (Günlük)</h3>
+                        <canvas id="statusTrendChart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>Ortalama Güven Skoru Trendi</h3>
+                        <canvas id="confidenceTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-area"></i> Kategori Trendi</h2>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryTrendChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2><i class="fas fa-info-circle"></i> Trend İstatistikleri</h2>
+            </div>
+            <div class="card-body">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Günlük Ortalama Analiz</span>
+                            <span class="metric-value" id="dailyAvg">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Güven Skoru Değişimi</span>
+                            <span class="metric-value" id="confidenceChange">0%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, var(--failure) 0%, var(--failure-dark) 100%);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Başarısızlık Oranı</span>
+                            <span class="metric-value" id="failureRate">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

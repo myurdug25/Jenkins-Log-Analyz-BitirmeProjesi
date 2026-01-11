@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-log-analyzer
+  labels:
+    app: jenkins-log-analyzer
+    version: v1
+spec:
+  replicas: 2  # High availability için 2 replica
+  selector:
+    matchLabels:
+      app: jenkins-log-analyzer
+  template:
+    metadata:
+      labels:
+        app: jenkins-log-analyzer
+        version: v1
+    spec:
+      containers:
+      - name: jenkins-log-analyzer
+        image: jenkins-log-analyzer:latest  # Docker image tag'i
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+          name: http
+          protocol: TCP
+        env:
+        - name: FLASK_ENV
+          value: "production"
+        - name: FLASK_DEBUG
+          value: "0"
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 60  # Model yükleme için yeterli süre
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: models
+          mountPath: /app/models
+          readOnly: true
+        - name: model-cache
+          mountPath: /app/model_cache
+          readOnly: true
+        - name: logs
+          mountPath: /app/logs
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: models-pvc
+      - name: model-cache
+        persistentVolumeClaim:
+          claimName: model-cache-pvc
+      - name: logs
+        emptyDir: {}
+      restartPolicy: Always
+

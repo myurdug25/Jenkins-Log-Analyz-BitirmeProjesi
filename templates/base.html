@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Jenkins Log Analyzer AI{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Log Analyzer</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item" data-page="home">
+                <i class="fas fa-search"></i>
+                <span>Yeni Analiz</span>
+            </a>
+            <a href="#" class="nav-item" data-page="jenkins-connect">
+                <i class="fas fa-link"></i>
+                <span>Jenkins Bağlantı</span>
+            </a>
+            <a href="#" class="nav-item" data-page="job-list">
+                <i class="fas fa-list"></i>
+                <span>Job Listesi</span>
+            </a>
+            <a href="#" class="nav-item" data-page="batch-analysis">
+                <i class="fas fa-bolt"></i>
+                <span>Batch Analiz</span>
+            </a>
+            <a href="#" class="nav-item" data-page="history">
+                <i class="fas fa-history"></i>
+                <span>Geçmiş Loglar</span>
+            </a>
+            <a href="#" class="nav-item" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="trend">
+                <i class="fas fa-chart-area"></i>
+                <span>Trend Analizi</span>
+            </a>
+            <a href="#" class="nav-item" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>Hakkında</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="quick-stats" id="quickStats">
+                <div class="stat-item">
+                    <span class="stat-label">Toplam</span>
+                    <span class="stat-value" id="totalAnalyses">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Başarılı</span>
+                    <span class="stat-value success" id="successCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Başarısız</span>
+                    <span class="stat-value failure" id="failureCount">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Jenkins Log Analyzer AI</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Murat YURDUGÜL</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text" id="loadingText">Yükleniyor...</p>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Scripts -->
+    <script src="/static/js/main.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
+

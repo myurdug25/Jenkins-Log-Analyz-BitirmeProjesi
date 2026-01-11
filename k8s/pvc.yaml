@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models-pvc
+  labels:
+    app: jenkins-log-analyzer
+spec:
+  accessModes:
+    - ReadOnlyMany  # Multiple pods read-only erişebilir
+  resources:
+    requests:
+      storage: 5Gi  # Model dosyaları için yeterli alan
+  storageClassName: standard  # Cloud provider'a göre değiştirilebilir
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model-cache-pvc
+  labels:
+    app: jenkins-log-analyzer
+spec:
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 2Gi  # Cache dosyaları için
+  storageClassName: standard
+

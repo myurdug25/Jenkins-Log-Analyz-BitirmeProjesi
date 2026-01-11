@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jenkins-log-analyzer-ingress
+  labels:
+    app: jenkins-log-analyzer
+  annotations:
+    # Nginx ingress için
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Session affinity için
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/session-cookie-name: "jenkins-analyzer-session"
+    nginx.ingress.kubernetes.io/session-cookie-expires: "172800"
+    nginx.ingress.kubernetes.io/session-cookie-max-age: "172800"
+spec:
+  ingressClassName: nginx  # Nginx ingress controller kullanılıyorsa
+  rules:
+  - host: jenkins-analyzer.example.com  # Domain adınızı buraya yazın
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: jenkins-log-analyzer-service
+            port:
+              number: 80
+  # TLS sertifikası (opsiyonel)
+  # tls:
+  # - hosts:
+  #   - jenkins-analyzer.example.com
+  #   secretName: jenkins-analyzer-tls
+

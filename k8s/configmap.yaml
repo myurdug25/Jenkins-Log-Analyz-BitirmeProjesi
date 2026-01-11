@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jenkins-log-analyzer-config
+  labels:
+    app: jenkins-log-analyzer
+data:
+  FLASK_ENV: "production"
+  FLASK_DEBUG: "0"
+  PYTHONUNBUFFERED: "1"
+  # Log seviyesi
+  LOG_LEVEL: "INFO"
+  # Model yolu
+  MODEL_PATH: "/app/models"
+  MODEL_CACHE_PATH: "/app/model_cache"
+
